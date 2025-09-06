@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nokia Snake Game</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <div class="game-title">🐍 SNAKE</div>
+            <div class="score-board">
+                <div>Score: <span id="score">0</span></div>
+                <div>High Score: <span id="highScore">0</span></div>
+            </div>
+        </div>
+        
+        <canvas id="gameCanvas" width="400" height="400"></canvas>
+        
+        <div class="controls">
+            <p>🎮 Use Arrow Keys or WASD to move</p>
+            <p>⏸️ Press SPACE to pause</p>
+            <p>🔄 Press R to restart</p>
+        </div>
+
+        <div class="mobile-controls">
+            <div class="game-buttons">
+                <button class="game-btn pause" onclick="togglePause()" id="pauseBtn">⏸️ Pause</button>
+                <button class="game-btn" onclick="restartGame()">🔄 Restart</button>
+            </div>
+            <div class="control-row">
+                <button class="control-btn" onclick="handleMobileMove('up')">⬆️</button>
+            </div>
+            <div class="control-row">
+                <button class="control-btn" onclick="handleMobileMove('left')">⬅️</button>
+                <button class="control-btn" onclick="handleMobileMove('down')">⬇️</button>
+                <button class="control-btn" onclick="handleMobileMove('right')">➡️</button>
+            </div>
+        </div>
+
+        <div class="game-over" id="gameOver">
+            <h2>Game Over!</h2>
+            <p>Final Score: <span id="finalScore">0</span></p>
+            <p id="highScoreMessage"></p>
+            <button class="restart-btn" onclick="restartGame()">Play Again</button>
+        </div>
+
+        <div class="pause-overlay" id="pauseOverlay">
+            <div>⏸️ PAUSED</div>
+            <div style="font-size: 0.8em; margin-top: 10px;">Press SPACE to continue</div>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>

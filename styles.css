@@ -1,0 +1,208 @@
+body {
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #0f2027, #203a43, #2c5364);
+    font-family: 'Courier New', monospace;
+    color: #ecf0f1;
+}
+
+.game-container {
+    text-align: center;
+    background: #111;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 40px rgba(0, 255, 0, 0.3);
+    border: 2px solid #00ff66;
+    position: relative;
+    max-width: 450px;
+    width: 100%;
+}
+
+.game-title {
+    font-size: 2.5em;
+    color: #00ff66;
+    text-shadow: 0 0 15px #00ff66, 0 0 25px #00ff66;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.score-board {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+    color: #00ff66;
+    text-shadow: 0 0 8px #00ff66;
+}
+
+#gameCanvas {
+    border: 3px solid #00ff66;
+    background: #000;
+    display: block;
+    margin: 0 auto;
+    box-shadow: 0 0 25px rgba(0, 255, 102, 0.4);
+}
+
+.controls {
+    margin-top: 20px;
+    color: #bbb;
+    font-size: 0.9em;
+}
+
+.controls p {
+    margin: 5px 0;
+}
+
+.game-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.game-btn {
+    background: #00b894;
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    font-size: 1em;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    box-shadow: 0 0 12px rgba(0, 255, 150, 0.6);
+}
+
+.game-btn:hover {
+    background: #00d2a8;
+    transform: scale(1.05);
+    box-shadow: 0 0 18px rgba(0, 255, 150, 0.9);
+}
+
+.game-btn.pause {
+    background: #f39c12;
+    box-shadow: 0 0 12px rgba(255, 193, 7, 0.6);
+}
+
+.game-btn.pause:hover {
+    background: #e67e22;
+    box-shadow: 0 0 18px rgba(255, 193, 7, 0.9);
+}
+
+.mobile-controls {
+    display: none;
+    margin-top: 15px;
+    gap: 10px;
+}
+
+.control-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 5px 0;
+}
+
+.control-btn {
+    background: #1e272e;
+    border: 2px solid #00ff66;
+    color: #00ff66;
+    width: 55px;
+    height: 55px;
+    border-radius: 10px;
+    font-size: 1.5em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 0 10px rgba(0, 255, 102, 0.5);
+}
+
+.control-btn:active {
+    background: #2f3640;
+    transform: scale(0.92);
+}
+
+.game-over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.95);
+    padding: 30px;
+    border-radius: 12px;
+    border: 2px solid #e74c3c;
+    text-align: center;
+    display: none;
+    color: #fff;
+    z-index: 10;
+    box-shadow: 0 0 25px rgba(231, 76, 60, 0.8);
+}
+
+.game-over h2 {
+    color: #e74c3c;
+    margin-bottom: 12px;
+    font-size: 2em;
+    text-shadow: 0 0 15px #e74c3c;
+}
+
+.restart-btn {
+    background: #27ae60;
+    color: white;
+    border: none;
+    padding: 12px 26px;
+    font-size: 1.1em;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: all 0.3s;
+    box-shadow: 0 0 12px rgba(39, 174, 96, 0.7);
+}
+
+.restart-btn:hover {
+    background: #2ecc71;
+    transform: scale(1.05);
+    box-shadow: 0 0 18px rgba(39, 174, 96, 1);
+}
+
+.pause-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.85);
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px solid #f39c12;
+    text-align: center;
+    display: none;
+    color: #f39c12;
+    font-size: 1.5em;
+    z-index: 10;
+    text-shadow: 0 0 10px #f39c12;
+}
+
+@media (max-width: 600px) {
+    .game-container {
+        padding: 15px;
+        max-width: 340px;
+    }
+    .game-title {
+        font-size: 2em;
+    }
+    #gameCanvas {
+        width: 300px;
+        height: 300px;
+    }
+    .controls {
+        display: none;
+    }
+    .mobile-controls {
+        display: block;
+    }
+}
